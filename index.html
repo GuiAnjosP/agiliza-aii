@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/logo agiliza aii.png" />
+    <title>Agiliza Aii</title>
+
+    <style>
+      body {
+        margin: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        color: white;
+        overflow-x: hidden;
+        background: linear-gradient(-45deg, #02040a, #0a1224, #081633, #02040a);
+        background-size: 400% 400%;
+        animation: bg 10s infinite alternate;
+      }
+
+      @keyframes bg {
+        0% {
+          background-position: left;
+        }
+        100% {
+          background-position: right;
+        }
+      }
+
+      /* MENU */
+
+      header {
+        display: flex;
+        justify-content: space-between;
+        padding: 15px 30px;
+        background: #000000aa;
+        position: fixed;
+        width: 100%;
+        top: 0;
+        z-index: 1000;
+      }
+
+      .logo {
+        color: #4da6ff;
+        font-size: 24px;
+        font-weight: bold;
+      }
+
+      nav a {
+        color: white;
+        text-decoration: none;
+        margin-left: 20px;
+        font-weight: bold;
+      }
+
+      nav a:hover {
+        color: #4da6ff;
+      }
+
+      /* HERO */
+
+      .hero {
+        text-align: center;
+        padding: 140px 20px 80px;
+      }
+
+      .hero h1 {
+        font-size: 45px;
+        color: #4da6ff;
+      }
+
+      .btn {
+        padding: 12px 20px;
+        border-radius: 8px;
+        text-decoration: none;
+        margin: 5px;
+        display: inline-block;
+        font-weight: bold;
+      }
+
+      .whats {
+        background: #25d366;
+        color: white;
+      }
+
+      .insta {
+        background: #4da6ff;
+        color: white;
+      }
+
+      .btn:hover {
+        opacity: 0.8;
+      }
+
+      /* SERVIÇOS */
+
+      .services {
+        text-align: center;
+        padding: 60px 20px;
+      }
+
+      .cards {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .card {
+        background: #111827;
+        width: 220px;
+        margin: 15px;
+        padding: 20px;
+        border-radius: 10px;
+        transition: 0.4s;
+        opacity: 0;
+        transform: translateY(50px);
+      }
+
+      .card.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .card:hover {
+        transform: scale(1.05);
+        background: #1f2937;
+      }
+
+      .icon {
+        font-size: 40px;
+      }
+
+      /* CONTATO */
+
+      .contact {
+        text-align: center;
+        padding: 60px;
+      }
+
+      /* BOTÃO WHATSAPP */
+
+      .float {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background: #25d366;
+        color: white;
+        padding: 15px 18px;
+        border-radius: 50%;
+        font-size: 25px;
+        text-decoration: none;
+      }
+
+      /* FOOTER */
+
+      footer {
+        text-align: center;
+        padding: 10px;
+        background: black;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <div class="logo">Agiliza Aii</div>
+
+      <nav>
+        <a href="#">Início</a>
+        <a href="#">Serviços</a>
+        <a href="#">Contato</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <h1>Serviços digitais rápidos e profissionais</h1>
+
+      <p>Currículos, trabalhos, slides e posts</p>
+
+      <a class="btn whats" href="https://wa.me/5533997051421"> WhatsApp </a>
+
+      <a class="btn insta" href="https://instagram.com/agiliza_aii">
+        Instagram
+      </a>
+    </section>
+
+    <section class="services">
+      <h2>Serviços</h2>
+
+      <div class="cards">
+        <div class="card">
+          <div class="icon">📄</div>
+          <h3>Currículos</h3>
+          <p>Currículos profissionais</p>
+        </div>
+
+        <div class="card">
+          <div class="icon">📝</div>
+          <h3>Trabalhos</h3>
+          <p>Trabalhos escolares</p>
+        </div>
+
+        <div class="card">
+          <div class="icon">📊</div>
+          <h3>Slides</h3>
+          <p>Apresentações modernas</p>
+        </div>
+
+        <div class="card">
+          <div class="icon">📱</div>
+          <h3>Posts</h3>
+          <p>Posts para redes sociais</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact">
+      <h2>Entre em contato</h2>
+
+      <a class="btn whats" href="https://wa.me/5533997051421"> WhatsApp </a>
+
+      <a class="btn insta" href="https://instagram.com/agiliza_aii">
+        Instagram
+      </a>
+    </section>
+
+    <footer>Agiliza Aii © 2026</footer>
+
+    <a class="float" href="https://wa.me/5533997051421"> 💬 </a>
+
+    <script>
+      const cards = document.querySelectorAll(".card");
+
+      window.addEventListener("scroll", () => {
+        cards.forEach((card) => {
+          const top = card.getBoundingClientRect().top;
+
+          if (top < window.innerHeight - 50) {
+            card.classList.add("show");
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
